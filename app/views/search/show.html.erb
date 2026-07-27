@@ -1,0 +1,87 @@
+<% content_for :title, @query.present? ? "Search: #{@query}" : "Search" %>
+
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+  <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-8" style="font-family: 'Geist', sans-serif;">
+    Search podcasts &amp; episodes
+  </h1>
+
+  <%# ── Search form ── %>
+  <form action="/search" method="get" class="mb-10">
+    <div class="flex gap-2">
+      <input
+        type="search"
+        name="q"
+        value="<%= @query %>"
+        placeholder="Try &quot;cloud&quot;, &quot;Rust&quot;, or &quot;security&quot;…"
+        class="search-input flex-1"
+        aria-label="Search podcasts and episodes"
+        autofocus
+      >
+      <button type="submit" class="btn btn-primary shrink-0">Search</button>
+    </div>
+    <% if @query.present? %>
+      <p class="mt-2 text-sm" style="color: var(--color-fg-muted);">
+        Results for <strong>&ldquo;<%= @query %>&rdquo;</strong>
+        &mdash;
+        <a href="/search" class="hover:underline" style="color: var(--color-accent-fg);">clear</a>
+      </p>
+    <% end %>
+  </form>
+
+  <% if @query.present? %>
+    <%# ── Podcast results ── %>
+    <% if @podcasts.any? %>
+      <section class="mb-10">
+        <h2 class="text-lg font-semibold mb-4" style="font-family: 'Geist', sans-serif;">
+          Podcasts (<%= @podcasts.count %>)
+        </h2>
+        <div class="space-y-3">
+          <% @podcasts.each do |podcast| %>
+            <a href="<%= podcast_path(podcast) %>" class="episode-card no-underline">
+              <h3 class="font-semibold" style="color: var(--color-fg);"><%= podcast.title %></h3>
+              <p class="mt-1 text-sm line-clamp-2" style="color: var(--color-fg-muted);">
+                <%= truncate(podcast.description, length: 160) %>
+              </p>
+            </a>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <%# ── Episode results ── %>
+    <% if @episodes.any? %>
+      <section>
+        <h2 class="text-lg font-semibold mb-4" style="font-family: 'Geist', sans-serif;">
+          Episodes (<%= @episodes.count %>)
+        </h2>
+        <div class="space-y-3">
+          <% @episodes.each do |episode| %>
+            <a href="<%= podcast_episode_path(episode.podcast, episode) %>" class="episode-card no-underline">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <h3 class="font-semibold" style="color: var(--color-fg);"><%= episode.title %></h3>
+                <span class="badge shrink-0"><%= episode.podcast_title %></span>
+              </div>
+              <p class="mt-1 text-sm line-clamp-2" style="color: var(--color-fg-muted);">
+                <%= truncate(episode.description, length: 160) %>
+              </p>
+            </a>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <%# ── No results ── %>
+    <% if @podcasts.none? && @episodes.none? %>
+      <div class="text-center py-16" style="color: var(--color-fg-muted);">
+        <p class="text-lg mb-2">No results found for &ldquo;<%= @query %>&rdquo;.</p>
+        <p>Try a different search term or browse <a href="/" class="hover:underline" style="color: var(--color-accent-fg);">all episodes</a>.</p>
+      </div>
+    <% end %>
+  <% else %>
+    <%# ── Empty state ── %>
+    <div class="text-center py-16" style="color: var(--color-fg-muted);">
+      <p class="text-lg">Enter a search term to find podcasts and episodes.</p>
+      <p class="mt-1">Popular topics: cloud infrastructure, TypeScript, security, data engineering, Rust.</p>
+    </div>
+  <% end %>
+</div>

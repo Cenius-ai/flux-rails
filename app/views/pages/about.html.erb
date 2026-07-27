@@ -1,0 +1,44 @@
+<% content_for :title, "About Flux" %>
+
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+  <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-6" style="font-family: 'Geist', sans-serif;">
+    About Flux
+  </h1>
+
+  <div class="prose prose-flux max-w-none space-y-6">
+    <p class="text-lg leading-relaxed" style="color: var(--color-fg);">
+      Flux is a curated directory of the best technology podcasts. We highlight shows that go deep on software engineering,
+      infrastructure, security, data, and the craft of building things with computers.
+    </p>
+
+    <h2 class="text-xl font-semibold mt-10 mb-4" style="font-family: 'Geist', sans-serif;">Why Flux?</h2>
+    <p style="color: var(--color-fg-muted);">
+      There are thousands of tech podcasts. Most are surface-level news recaps or thinly veiled vendor pitches.
+      Flux surfaces the ones where practicing engineers share hard-won lessons — postmortems, architecture deep-dives,
+      and honest conversations about what actually works in production.
+    </p>
+
+    <h2 class="text-xl font-semibold mt-10 mb-4" style="font-family: 'Geist', sans-serif;">How It Works</h2>
+    <ul class="list-disc pl-6 space-y-2" style="color: var(--color-fg-muted);">
+      <li>Browse the <a href="/" style="color: var(--color-accent-fg);">episode list</a> for recent releases across all shows.</li>
+      <li>Click through to any podcast for its full catalog and metadata.</li>
+      <li>Each episode page includes an inline audio player — listen right in your browser.</li>
+      <li>Use <a href="/search" style="color: var(--color-accent-fg);">search</a> to find episodes and podcasts by topic.</li>
+      <li>Toggle between light and dark mode with the theme button in the header.</li>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-10 mb-4" style="font-family: 'Geist', sans-serif;">Design</h2>
+    <p style="color: var(--color-fg-muted);">
+      Flux is built with Ruby on Rails, styled with Tailwind CSS, and uses semantic HTML for accessibility.
+      No accounts, no tracking, no JavaScript bloat. Just a fast, readable directory of great tech podcasts.
+    </p>
+
+    <p class="mt-8 text-sm" style="color: var(--color-fg-subtle);">
+      Flux is a demo platform. Audio files are externally hosted and podcast artwork is generated in-browser.
+    </p>
+  </div>
+
+  <div class="mt-12 pt-8 border-t" style="border-color: var(--color-border);">
+    <a href="/" class="btn btn-primary">Browse episodes</a>
+  </div>
+</div>

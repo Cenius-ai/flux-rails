@@ -1,0 +1,54 @@
+<% content_for :title, @episode.title %>
+<% content_for :description, truncate(@episode.description, length: 160) %>
+
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+  <%# ── Breadcrumb ── %>
+  <nav class="flex items-center gap-2 text-sm mb-8" aria-label="Breadcrumb" style="color: var(--color-fg-subtle);">
+    <a href="/" style="color: var(--color-fg-muted);" class="hover:underline">Episodes</a>
+    <span aria-hidden="true">/</span>
+    <a href="<%= podcast_path(@podcast) %>" style="color: var(--color-fg-muted);" class="hover:underline"><%= @podcast.title %></a>
+    <span aria-hidden="true">/</span>
+    <span><%= @episode.title %></span>
+  </nav>
+
+  <%# ── Episode header ── %>
+  <header class="mb-8">
+    <div class="flex items-center gap-3 mb-3">
+      <a href="<%= podcast_path(@podcast) %>" class="badge no-underline hover:opacity-80"><%= @podcast.title %></a>
+      <time datetime="<%= @episode.published_at.iso8601 %>" class="text-sm" style="color: var(--color-fg-subtle);">
+        <%= @episode.published_at.strftime("%B %d, %Y") %>
+      </time>
+    </div>
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-balance" style="font-family: 'Geist', sans-serif;">
+      <%= @episode.title %>
+    </h1>
+  </header>
+
+  <%# ── Audio player ── %>
+  <div class="audio-player mb-10">
+    <p class="text-sm font-medium mb-3" style="color: var(--color-fg-muted);">Listen to this episode</p>
+    <audio controls preload="metadata" class="w-full">
+      <source src="<%= @episode.audio_url %>" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <p class="text-xs mt-2" style="color: var(--color-fg-subtle);">
+      Audio hosted externally — click play to stream.
+    </p>
+  </div>
+
+  <%# ── Description ── %>
+  <div class="prose prose-flux max-w-none">
+    <% @episode.description.split("\n\n").each do |paragraph| %>
+      <p class="mb-4 leading-relaxed text-base" style="color: var(--color-fg);">
+        <%= paragraph %>
+      </p>
+    <% end %>
+  </div>
+
+  <%# ── Navigation back ── %>
+  <div class="mt-12 pt-8 border-t" style="border-color: var(--color-border);">
+    <a href="<%= podcast_path(@podcast) %>" class="btn btn-ghost text-sm">
+      ← More from <%= @podcast.title %>
+    </a>
+  </div>
+</div>

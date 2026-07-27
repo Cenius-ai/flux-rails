@@ -1,0 +1,71 @@
+<% content_for :title, @podcast.title %>
+<% content_for :description, truncate(@podcast.description, length: 160) %>
+
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+  <%# ── Breadcrumb ── %>
+  <nav class="flex items-center gap-2 text-sm mb-8" aria-label="Breadcrumb" style="color: var(--color-fg-subtle);">
+    <a href="/" style="color: var(--color-fg-muted);" class="hover:underline">Episodes</a>
+    <span aria-hidden="true">/</span>
+    <span><%= @podcast.title %></span>
+  </nav>
+
+  <%# ── Podcast header ── %>
+  <header class="podcast-card mb-10">
+    <div class="shrink-0">
+      <img
+        src="<%= @podcast.image_url %>"
+        alt="<%= @podcast.title %> artwork"
+        class="w-24 h-24 md:w-28 md:h-28 rounded-card object-cover"
+        style="background-color: var(--color-accent-muted);"
+        onerror="this.style.display='none'"
+        loading="lazy"
+      >
+    </div>
+    <div class="flex-1 min-w-0">
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight" style="font-family: 'Geist', sans-serif;">
+        <%= @podcast.title %>
+      </h1>
+      <p class="mt-2 leading-relaxed" style="color: var(--color-fg-muted);">
+        <%= @podcast.description %>
+      </p>
+      <% if @podcast.website.present? %>
+        <a href="<%= @podcast.website %>" target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-sm mt-3 inline-flex items-center gap-1">
+          <%= @podcast.website.sub(%r{^https?://}, '') %>
+          <span aria-hidden="true">↗</span>
+        </a>
+      <% end %>
+    </div>
+  </header>
+
+  <%# ── Episodes list ── %>
+  <section>
+    <h2 class="text-xl font-bold mb-6" style="font-family: 'Geist', sans-serif;">
+      Episodes (<%= @episodes.count %>)
+    </h2>
+
+    <% if @episodes.any? %>
+      <div class="space-y-3">
+        <% @episodes.each do |episode| %>
+          <a href="<%= podcast_episode_path(@podcast, episode) %>" class="episode-card no-underline">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <h3 class="font-semibold" style="color: var(--color-fg);"><%= episode.title %></h3>
+              <time datetime="<%= episode.published_at.iso8601 %>" class="text-sm whitespace-nowrap" style="color: var(--color-fg-subtle);">
+                <%= episode.published_at.strftime("%b %d, %Y") %>
+              </time>
+            </div>
+            <p class="mt-1 text-sm line-clamp-2" style="color: var(--color-fg-muted);">
+              <%= truncate(episode.description, length: 160) %>
+            </p>
+          </a>
+        <% end %>
+      </div>
+    <% else %>
+      <p style="color: var(--color-fg-muted);">No episodes published yet.</p>
+    <% end %>
+  </section>
+
+  <%# ── Back ── %>
+  <div class="mt-10">
+    <a href="/" class="btn btn-ghost text-sm">← All episodes</a>
+  </div>
+</div>

@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Flux Design System — editorial podcast platform
+   Accent: oklch(0.82 0.16 112) / #c7ce3e
+   Fonts: Geist (geometric sans) loaded via @font-face
+   Surface: clean light, soft neutrals
+   ============================================================ */
+
+/* ---- Geist Font (self-hosted, downloaded by install.sh) ---- */
+@font-face {
+  font-family: "Geist";
+  src: url("Geist-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("Geist-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("Geist-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("Geist-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Base layer ---- */
+@layer base {
+  :root {
+    --color-surface: oklch(0.98 0.005 112);
+    --color-surface-raised: oklch(1 0 0);
+    --color-surface-lowered: oklch(0.95 0.008 112);
+    --color-fg: oklch(0.18 0.02 112);
+    --color-fg-muted: oklch(0.48 0.02 112);
+    --color-fg-subtle: oklch(0.68 0.01 112);
+    --color-border: oklch(0.88 0.01 112);
+    --color-border-strong: oklch(0.78 0.015 112);
+    --color-accent: oklch(0.82 0.16 112);
+    --color-accent-hover: oklch(0.78 0.16 112);
+    --color-accent-muted: oklch(0.92 0.08 112);
+    --color-accent-fg: oklch(0.18 0.04 112);
+  }
+
+  .dark {
+    --color-surface: oklch(0.16 0.01 112);
+    --color-surface-raised: oklch(0.2 0.01 112);
+    --color-surface-lowered: oklch(0.12 0.008 112);
+    --color-fg: oklch(0.94 0.005 112);
+    --color-fg-muted: oklch(0.65 0.015 112);
+    --color-fg-subtle: oklch(0.45 0.01 112);
+    --color-border: oklch(0.26 0.015 112);
+    --color-border-strong: oklch(0.36 0.02 112);
+    --color-accent: oklch(0.78 0.16 112);
+    --color-accent-hover: oklch(0.74 0.16 112);
+    --color-accent-muted: oklch(0.22 0.06 112);
+    --color-accent-fg: oklch(0.16 0.04 112);
+  }
+
+  html {
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  /* Focus ring using accent */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Component layer ---- */
+@layer components {
+  /* Navigation link */
+  .nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition-colors;
+    color: var(--color-fg-muted);
+  }
+  .nav-link:hover {
+    color: var(--color-fg);
+    background-color: var(--color-accent-muted);
+  }
+
+  /* Episode card */
+  .episode-card {
+    @apply block p-6 rounded-card border transition-all;
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border);
+  }
+  .episode-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 2px 12px oklch(0.82 0.16 112 / 0.12);
+  }
+
+  /* Podcast card */
+  .podcast-card {
+    @apply flex gap-5 p-5 rounded-card border;
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border);
+  }
+
+  /* Button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md font-medium text-sm transition-all
+           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50;
+  }
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-accent-hover);
+  }
+  .btn-ghost {
+    color: var(--color-fg-muted);
+  }
+  .btn-ghost:hover {
+    color: var(--color-fg);
+    background-color: var(--color-surface-lowered);
+  }
+
+  /* Badge / pill */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background-color: var(--color-accent-muted);
+    color: var(--color-accent-fg);
+  }
+
+  /* Audio player */
+  .audio-player {
+    @apply w-full rounded-card border p-4;
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border);
+  }
+  .audio-player audio {
+    @apply w-full;
+  }
+
+  /* Search input */
+  .search-input {
+    @apply w-full px-4 py-3 rounded-md text-base border transition-colors;
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border);
+    color: var(--color-fg);
+  }
+  .search-input::placeholder {
+    color: var(--color-fg-subtle);
+  }
+  .search-input:focus {
+    border-color: var(--color-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px oklch(0.82 0.16 112 / 0.2);
+  }
+
+  /* Divider */
+  .section-divider {
+    border-color: var(--color-border);
+  }
+
+  /* Page header */
+  .page-header {
+    @apply mb-10;
+  }
+  .page-title {
+    @apply text-3xl md:text-4xl font-bold tracking-tight;
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .page-subtitle {
+    color: var(--color-fg-muted);
+  }
+}
+
+/* ---- Utility layer ---- */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

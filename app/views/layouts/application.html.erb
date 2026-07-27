@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= content_for?(:title) ? yield(:title) + " — Flux" : "Flux — Tech Podcasts Worth Your Time" %></title>
+  <meta name="description" content="<%= content_for?(:description) ? yield(:description) : 'A curated directory of the best tech podcasts. Browse episodes with full descriptions and audio players.' %>">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+</head>
+<body class="min-h-screen flex flex-col" style="background-color: var(--color-surface); color: var(--color-fg);">
+
+  <%# ── Header / Navigation ── %>
+  <header class="sticky top-0 z-30 border-b" style="background-color: var(--color-surface-raised); border-color: var(--color-border);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <%# Logo %>
+        <a href="/" class="flex items-center gap-2.5 font-bold text-xl tracking-tight no-underline hover:opacity-80 transition-opacity" style="font-family: 'Geist', sans-serif;">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md text-sm" style="background-color: var(--color-accent); color: var(--color-accent-fg);">◆</span>
+          Flux
+        </a>
+
+        <%# Nav links — desktop %>
+        <nav class="hidden sm:flex items-center gap-1" aria-label="Main navigation">
+          <a href="/" class="nav-link">Episodes</a>
+          <a href="/search" class="nav-link">Search</a>
+          <a href="/about" class="nav-link">About</a>
+        </nav>
+
+        <%# Right section: theme toggle + mobile menu %>
+        <div class="flex items-center gap-2">
+          <%# Theme toggle — Stimulus controller %>
+          <button
+            data-controller="theme"
+            data-action="click->theme#toggle"
+            data-theme-target="icon"
+            class="btn btn-ghost text-lg w-9 h-9 p-0 rounded-md"
+            aria-label="Toggle dark mode"
+            title="Toggle light / dark mode">
+            🌙
+          </button>
+
+          <%# Mobile nav toggle (simple CSS-based) %>
+          <input type="checkbox" id="mobile-menu-toggle" class="peer hidden">
+          <label for="mobile-menu-toggle" class="sm:hidden btn btn-ghost w-9 h-9 p-0 rounded-md text-lg" aria-label="Toggle menu">☰</label>
+
+          <%# Mobile menu dropdown %>
+          <div class="peer-checked:block hidden absolute top-16 left-0 right-0 border-b p-4 space-y-1 sm:hidden" style="background-color: var(--color-surface-raised); border-color: var(--color-border);">
+            <a href="/" class="block nav-link py-2">Episodes</a>
+            <a href="/search" class="block nav-link py-2">Search</a>
+            <a href="/about" class="block nav-link py-2">About</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <%# ── Main content ── %>
+  <main class="flex-1">
+    <%= yield %>
+  </main>
+
+  <%# ── Footer ── %>
+  <footer class="border-t py-10 mt-16" style="border-color: var(--color-border);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm" style="color: var(--color-fg-muted);">
+        <p>Flux — Curated tech podcasts. No accounts, no tracking.</p>
+        <nav class="flex gap-4" aria-label="Footer navigation">
+          <a href="/about" class="hover:underline" style="color: var(--color-fg-muted);">About</a>
+          <a href="/search" class="hover:underline" style="color: var(--color-fg-muted);">Search</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
