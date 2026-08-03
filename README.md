@@ -95,7 +95,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-Ruby on Rails application, delivered as a complete, runnable project (2190 files). Top-level layout: `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `tmp/`, `{app/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
+Ruby on Rails application, delivered as a complete, runnable project (2177 files). Top-level layout: `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `tmp/`, `{app/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
