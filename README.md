@@ -1,6 +1,7 @@
 # Flux — Ruby on Rails podcast music player app reference implementation
 
-**Flux** is a free, open-source podcast music player app built with Ruby on Rails. Flux is a public-facing tech podcast platform built with Ruby on Rails. Run it locally, deploy it as a self-hosted music player app, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/flux?ref=gh&utm_campaign=flux-rails) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+**Flux** is a free, open-source podcast music player app written in Ruby on Rails. Flux is a public-facing tech podcast platform built with Ruby on Rails. Every Flux file — code, design, seeded demo data — ships in this repository under the Apache-2.0 license. Self-host it, or [remix Flux on cenius.ai](https://cenius.ai/marketplace/p/flux?ref=gh&utm_campaign=flux-rails) to get a custom build with full rebrand rights.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Ruby%20on%20Rails-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -22,6 +23,14 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 <img src=".github/media/shot-1.png" width="32%" alt="Flux music player app screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Flux music player app screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Flux music player app screenshot 3"/>
 
+## Quick start
+
+```bash
+./install.sh   # installs dependencies + seeds demo data
+```
+
+See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
+
 ## Features
 
 - Home page with episode list
@@ -31,13 +40,9 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 - Light / dark mode toggle
 - Responsive design
 
-## Quick start
+## Architecture
 
-```bash
-./install.sh   # installs dependencies + seeds demo data
-```
-
-See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
+A self-contained Ruby on Rails project (2,177 files): top-level directories include `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `tmp/`, `{app/`. The setup script (`install.sh`) installs runtime dependencies and loads a starter dataset so the app is immediately usable. For environment-specific setup, see [`INSTALL.md`](INSTALL.md).
 
 ## Usage guide
 
@@ -93,31 +98,27 @@ A dark/light theme switch is available in the interface (powered by the `theme_c
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
-## Architecture
-
-Ruby on Rails application, delivered as a complete, runnable project (2177 files). Top-level layout: `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `tmp/`, `{app/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
-
 ## FAQ
 
-### How do I run Flux on my own server?
+### How do I get Flux running locally?
 
-Clone this repository and run `./install.sh`, then start the app as described in [`INSTALL.md`](INSTALL.md). Flux is fully self-hostable — no external services are required to try it.
+Grab the repo and run `./install.sh` — it handles packages and seed data in one go. After that, [`INSTALL.md`](INSTALL.md) walks you through starting the server. No external accounts required.
+
+### What if I want to add features to Flux without coding?
+
+[cenius.ai](https://cenius.ai/marketplace/p/flux?ref=gh&utm_campaign=flux-rails) handles the implementation. Tell it what you want in everyday words, pick up the updated build. No coding needed.
+
+### Can I use Flux in a commercial project?
+
+Yes — Apache-2.0-licensed, so commercial use, modification, and distribution are all permitted. Read the full terms in [LICENSE](LICENSE).
 
 ### Can I rebrand or white-label Flux?
 
 Absolutely. [Open it on cenius.ai](https://cenius.ai/marketplace/p/flux?ref=gh&utm_campaign=flux-rails) and remix it there — platform modifications come with full rebrand and relicense rights over your derivative, so the result is entirely yours.
 
-### How can I customize Flux without editing code?
+### How is Flux built technically?
 
-Open it on [cenius.ai](https://cenius.ai/marketplace/p/flux?ref=gh&utm_campaign=flux-rails) and describe the changes you want in plain English — the platform modifies the app and gives you a new, downloadable build.
-
-### What powers Flux under the hood?
-
-The app is built with Ruby on Rails. What you see in this repo is the full production source, demo data included. Highlights include search functionality.
-
-### Can I use Flux in a commercial project?
-
-Yes — it ships under the Apache-2.0 license, which permits commercial use, modification and redistribution. The full text is in [LICENSE](LICENSE).
+Flux runs on Ruby on Rails. This repo holds the full production source: you can inspect every part of it before deploying. Highlights include search functionality.
 
 ## License & rebranding
 
