@@ -42,7 +42,7 @@ See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Architecture
 
-A self-contained Ruby on Rails project (2,177 files): top-level directories include `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `tmp/`, `{app/`. The setup script (`install.sh`) installs runtime dependencies and loads a starter dataset so the app is immediately usable. For environment-specific setup, see [`INSTALL.md`](INSTALL.md).
+A self-contained Ruby on Rails project (2,176 files): top-level directories include `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `tmp/`, `{app/`. The setup script (`install.sh`) installs runtime dependencies and loads a starter dataset so the app is immediately usable. For environment-specific setup, see [`INSTALL.md`](INSTALL.md).
 
 ## Usage guide
 
